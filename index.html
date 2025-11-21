@@ -14,39 +14,41 @@
     <style>
         /* --- 1. Design System & Variables --- */
         :root {
-            --primary-color: #4A90E2; /* Medical Blue */
+            --primary-color: #4A90E2;
+            --primary-dark: #357ABD;
             --primary-light: #E3F2FD;
-            --accent-color: #00C853; /* Mint Green for CTAs */
-            --text-dark: #333333;
-            --text-light: #666666;
+            --accent-color: #00C853;
+            --accent-hover: #009624;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
             --white: #FFFFFF;
-            --bg-light: #F9FAFB;
-            --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-            --radius: 12px;
+            --bg-light: #F8F9FA;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --radius: 16px;
             --transition: all 0.3s ease;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
 
         body {
-            font-family: 'Poppins', sans-serif; /* Default French */
+            font-family: 'Poppins', sans-serif;
             color: var(--text-dark);
             background-color: var(--white);
             line-height: 1.6;
             overflow-x: hidden;
         }
 
-        /* RTL Support for Arabic */
-        html[lang="ar"] body {
-            font-family: 'Tajawal', sans-serif;
-        }
+        /* Arabic Font */
+        html[lang="ar"] body { font-family: 'Tajawal', sans-serif; }
 
         a { text-decoration: none; color: inherit; }
         ul { list-style: none; }
+        
+        /* Logical Properties for RTL support (Margin start/end instead of left/right) */
+        .ms-2 { margin-inline-start: 0.5rem; }
+        .me-2 { margin-inline-end: 0.5rem; }
 
         /* --- 2. UI Components --- */
         .container {
@@ -56,25 +58,29 @@
         }
 
         .btn {
-            display: inline-block;
-            padding: 12px 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 28px;
             border-radius: 50px;
             font-weight: 600;
             cursor: pointer;
             transition: var(--transition);
             border: none;
             font-size: 1rem;
+            gap: 8px;
         }
 
         .btn-primary {
             background-color: var(--accent-color);
             color: var(--white);
-            box-shadow: 0 4px 15px rgba(0, 200, 83, 0.3);
+            box-shadow: 0 4px 15px rgba(0, 200, 83, 0.25);
         }
 
         .btn-primary:hover {
-            background-color: #00a844;
+            background-color: var(--accent-hover);
             transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 200, 83, 0.35);
         }
 
         .btn-outline {
@@ -90,25 +96,30 @@
 
         .section-title {
             text-align: center;
-            margin-bottom: 50px;
+            margin-bottom: 60px;
+            padding: 0 15px;
         }
 
         .section-title h2 {
             font-size: 2.2rem;
             color: var(--primary-color);
-            margin-bottom: 10px;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
         }
 
         .section-title p {
             color: var(--text-light);
             max-width: 600px;
             margin: 0 auto;
+            font-size: 1.1rem;
         }
 
-        /* --- 3. Header & Navigation --- */
+        /* --- 3. Header --- */
         header {
-            background: var(--white);
-            box-shadow: var(--shadow);
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
             position: sticky;
             top: 0;
             z-index: 1000;
@@ -122,13 +133,16 @@
         }
 
         .logo {
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             font-weight: 700;
             color: var(--primary-color);
             display: flex;
             align-items: center;
             gap: 10px;
+            white-space: nowrap;
         }
+
+        .logo i { font-size: 1.6rem; }
 
         .nav-links {
             display: flex;
@@ -140,11 +154,10 @@
             font-weight: 500;
             color: var(--text-dark);
             transition: var(--transition);
+            position: relative;
         }
 
-        .nav-links a:hover {
-            color: var(--primary-color);
-        }
+        .nav-links a:hover { color: var(--primary-color); }
 
         .header-actions {
             display: flex;
@@ -155,16 +168,22 @@
         .lang-switch {
             cursor: pointer;
             font-weight: 600;
-            color: var(--text-light);
+            color: var(--text-dark);
+            background: var(--bg-light);
+            padding: 8px 12px;
+            border-radius: 8px;
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 6px;
+            transition: var(--transition);
         }
+        
+        .lang-switch:hover { background: #e9ecef; }
 
         /* --- 4. Hero Section --- */
         .hero {
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            padding: 100px 0;
+            background: linear-gradient(135deg, #f6f9fc 0%, #eef2f3 100%);
+            padding: 80px 0 100px;
             position: relative;
             overflow: hidden;
         }
@@ -173,115 +192,144 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 50px;
+            gap: 40px;
         }
 
-        .hero-text {
-            flex: 1;
-        }
+        .hero-text { flex: 1; }
 
         .hero-text h1 {
-            font-size: 3rem;
+            font-size: 3.2rem;
             line-height: 1.2;
             margin-bottom: 20px;
             color: var(--text-dark);
         }
 
-        .hero-text h1 span {
-            color: var(--primary-color);
-        }
+        .hero-text h1 span { color: var(--primary-color); }
 
         .hero-text p {
-            font-size: 1.1rem;
+            font-size: 1.15rem;
             color: var(--text-light);
-            margin-bottom: 30px;
+            margin-bottom: 35px;
             max-width: 500px;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
         }
 
         .hero-image {
             flex: 1;
             position: relative;
+            display: flex;
+            justify-content: center;
         }
 
         .hero-image img {
             width: 100%;
+            max-width: 500px;
             border-radius: var(--radius);
-            box-shadow: var(--shadow);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            z-index: 2;
+        }
+
+        /* Background Blob Decoration */
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            width: 110%;
+            height: 110%;
+            background: var(--primary-light);
+            border-radius: 50%;
+            z-index: 1;
+            top: -5%;
+            right: -5%;
+            opacity: 0.6;
         }
 
         .trust-badges {
-            margin-top: 40px;
+            margin-top: 45px;
             display: flex;
             gap: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0,0,0,0.05);
         }
 
         .badge {
             display: flex;
             align-items: center;
             gap: 10px;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
+            font-weight: 600;
             color: var(--text-dark);
-            font-weight: 500;
         }
 
         .badge i {
             color: var(--accent-color);
-            font-size: 1.2rem;
+            background: rgba(0, 200, 83, 0.1);
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
         }
 
-        /* --- 5. Services Section --- */
+        /* --- 5. Services --- */
         .services {
-            padding: 80px 0;
+            padding: 100px 0;
             background: var(--white);
         }
 
         .services-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 30px;
         }
 
         .service-card {
             background: var(--white);
             border: 1px solid #eee;
-            padding: 30px;
+            padding: 35px 25px;
             border-radius: var(--radius);
             transition: var(--transition);
             text-align: center;
+            position: relative;
+            overflow: hidden;
         }
 
         .service-card:hover {
-            transform: translateY(-10px);
+            transform: translateY(-8px);
             box-shadow: var(--shadow);
-            border-color: var(--primary-color);
+            border-color: transparent;
         }
 
         .service-icon {
-            width: 70px;
-            height: 70px;
+            width: 80px;
+            height: 80px;
             background: var(--primary-light);
             color: var(--primary-color);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.8rem;
-            margin: 0 auto 20px;
+            font-size: 2rem;
+            margin: 0 auto 25px;
+            transition: var(--transition);
         }
 
-        .service-card h3 {
-            margin-bottom: 15px;
-            font-size: 1.2rem;
+        .service-card:hover .service-icon {
+            background: var(--primary-color);
+            color: var(--white);
         }
 
-        .service-card p {
-            color: var(--text-light);
-            font-size: 0.95rem;
-        }
+        .service-card h3 { margin-bottom: 15px; font-size: 1.25rem; }
+        .service-card p { color: var(--text-light); font-size: 0.95rem; }
 
-        /* --- 6. Booking Section (Simplified UI) --- */
+        /* --- 6. Booking System --- */
         .booking-section {
-            padding: 80px 0;
+            padding: 100px 0;
             background: var(--bg-light);
         }
 
@@ -289,40 +337,56 @@
             background: var(--white);
             border-radius: var(--radius);
             box-shadow: var(--shadow);
-            padding: 40px;
-            max-width: 800px;
+            padding: 50px;
+            max-width: 850px;
             margin: 0 auto;
         }
 
         .booking-steps {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 30px;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 20px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        /* Step progress line */
+        .booking-steps::after {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #eee;
+            z-index: 0;
         }
 
         .step {
+            position: relative;
+            z-index: 1;
+            background: var(--white);
+            padding: 0 10px;
             display: flex;
+            flex-direction: column;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             color: var(--text-light);
             font-weight: 500;
+            font-size: 0.9rem;
         }
 
-        .step.active {
-            color: var(--primary-color);
-        }
+        .step.active { color: var(--primary-color); font-weight: 700; }
 
         .step-number {
-            width: 30px;
-            height: 30px;
+            width: 32px;
+            height: 32px;
             background: #eee;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 0.9rem;
+            transition: var(--transition);
         }
 
         .step.active .step-number {
@@ -336,130 +400,222 @@
             gap: 20px;
         }
 
-        .form-group {
-            margin-bottom: 20px;
-        }
+        .form-group { margin-bottom: 25px; }
 
         .form-group label {
             display: block;
-            margin-bottom: 8px;
-            font-weight: 500;
-            font-size: 0.9rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
         }
 
         .form-control {
             width: 100%;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
+            padding: 14px;
+            border: 1px solid #e1e1e1;
+            border-radius: 10px;
             font-family: inherit;
             transition: var(--transition);
+            background: #fdfdfd;
         }
 
         .form-control:focus {
             outline: none;
             border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+            background: var(--white);
+            box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.1);
         }
 
-        .calendar-mock {
+        /* Calendar UI */
+        .calendar-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-top: 10px;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 12px;
         }
 
         .time-slot {
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 6px;
+            padding: 12px 5px;
+            border: 1px solid #e1e1e1;
+            border-radius: 8px;
             text-align: center;
             cursor: pointer;
             font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
         }
 
-        .time-slot:hover, .time-slot.selected {
+        .time-slot:hover:not(.disabled) {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .time-slot.selected {
             background: var(--primary-color);
             color: var(--white);
             border-color: var(--primary-color);
         }
 
+        .time-slot.disabled {
+            background: #f5f5f5;
+            color: #ccc;
+            cursor: not-allowed;
+            border-color: #f0f0f0;
+        }
+
         /* --- 7. Footer --- */
         footer {
-            background: #2C3E50;
+            background: #1a252f;
             color: #ecf0f1;
-            padding: 60px 0 20px;
+            padding: 70px 0 20px;
         }
 
         .footer-content {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 40px;
-            margin-bottom: 40px;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
         }
 
         .footer-col h4 {
-            margin-bottom: 20px;
-            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: var(--white);
+            position: relative;
+            display: inline-block;
         }
+        
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background: var(--primary-color);
+            bottom: -8px;
+            left: 0; /* Standard CSS */
+        }
+        html[dir="rtl"] .footer-col h4::after { left: auto; right: 0; } /* RTL Fix */
 
         .footer-col ul li {
-            margin-bottom: 10px;
+            margin-bottom: 15px;
             color: #bdc3c7;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
         }
 
         .footer-col i {
-            width: 25px;
             color: var(--accent-color);
+            margin-top: 5px;
         }
 
         .copyright {
             border-top: 1px solid #34495e;
-            padding-top: 20px;
+            padding-top: 25px;
             text-align: center;
             font-size: 0.9rem;
             color: #95a5a6;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
-        /* --- Mobile Responsive --- */
+        /* --- MOBILE RESPONSIVE FIXES (CRITICAL) --- */
+        @media (max-width: 992px) {
+            .hero-text h1 { font-size: 2.5rem; }
+            .nav-links { display: none; } /* Hide menu on mobile for cleaner look */
+        }
+
         @media (max-width: 768px) {
-            .hero-content {
-                flex-direction: column-reverse;
-                text-align: center;
+            /* Header Mobile */
+            header { padding: 10px 0; }
+            
+            .logo span { font-size: 1.2rem; }
+            
+            /* Shrink button on mobile to prevent overlap */
+            .header-actions .btn {
+                padding: 8px 15px;
+                font-size: 0.85rem;
             }
             
-            .hero-text h1 { font-size: 2.2rem; }
+            /* Remove 'Prendre' text on very small screens if needed, or just keep it small */
+            .lang-switch { padding: 6px 10px; font-size: 0.9rem; }
+
+            /* Hero Mobile */
+            .hero { padding: 40px 0; }
             
-            .nav-links { display: none; } /* Simple hide for demo */
+            .hero-content {
+                flex-direction: column-reverse; /* Image on top, text below? No, Text Top usually better for conversion, but lets do Image top for visual pop */
+                flex-direction: column-reverse; 
+                text-align: center;
+                gap: 30px;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem; /* Smaller for mobile */
+                margin-bottom: 15px;
+            }
+
+            .hero-text p {
+                margin: 0 auto 25px;
+                font-size: 1rem;
+            }
+
+            .cta-group {
+                justify-content: center;
+                flex-direction: column; /* Stack buttons */
+                width: 100%;
+            }
+
+            .cta-group .btn { width: 100%; }
             
+            /* Override margins for RTL in Stacked buttons */
+            html[lang="ar"] .cta-group .btn { margin: 0 !important; margin-bottom: 10px !important; }
+            .cta-group .btn-outline { margin: 0; }
+
+            .trust-badges {
+                justify-content: center;
+                flex-direction: column;
+                gap: 15px;
+                align-items: center;
+            }
+
+            /* Booking Mobile */
+            .booking-container { padding: 25px; }
             .form-grid { grid-template-columns: 1fr; }
             
-            .hero-text p { margin: 0 auto 30px; }
-            .trust-badges { justify-content: center; }
+            .step span { display: none; } /* Hide text labels on steps for small screens */
+            .booking-steps { margin-bottom: 30px; }
+            
+            .copyright { justify-content: center; text-align: center; }
         }
-
     </style>
 </head>
 <body>
 
     <header>
         <div class="container nav-wrapper">
-            <div class="logo">
-                <i class="fa-solid fa-stethoscope"></i> Dr. Benali
-            </div>
+            <a href="#" class="logo">
+                <i class="fa-solid fa-stethoscope"></i> <span>Dr. Benali</span>
+            </a>
+            
             <nav>
                 <ul class="nav-links">
                     <li><a href="#" data-i18n="home">Accueil</a></li>
                     <li><a href="#services" data-i18n="services">Services</a></li>
                     <li><a href="#about" data-i18n="about">À Propos</a></li>
-                    <li><a href="#blog" data-i18n="blog">Blog Santé</a></li>
+                    <li><a href="#blog" data-i18n="blog">Blog</a></li>
                 </ul>
             </nav>
+
             <div class="header-actions">
                 <div class="lang-switch" onclick="toggleLanguage()">
                     <i class="fa-solid fa-globe"></i> <span id="lang-text">AR</span>
                 </div>
-                <a href="#booking" class="btn btn-primary" data-i18n="book_btn">Prendre Rendez-vous</a>
+                <a href="#booking" class="btn btn-primary" data-i18n="book_btn">
+                    <i class="fa-regular fa-calendar-check"></i>
+                    <span class="btn-text">Rendez-vous</span>
+                </a>
             </div>
         </div>
     </header>
@@ -468,11 +624,13 @@
         <div class="container hero-content">
             <div class="hero-text">
                 <h1 data-i18n="hero_title">Votre santé est <br><span>notre priorité</span></h1>
-                <p data-i18n="hero_desc">Consultation médicale complète et suivi personnalisé au cœur d'Alger. Nous combinons expertise médicale et technologies modernes pour votre bien-être.</p>
+                <p data-i18n="hero_desc">Consultation médicale complète et suivi personnalisé au cœur d'Alger. Une médecine moderne et humaine.</p>
+                
                 <div class="cta-group">
                     <a href="#booking" class="btn btn-primary" data-i18n="book_now">Réserver Maintenant</a>
-                    <a href="#contact" class="btn btn-outline" style="margin-left: 10px;" data-i18n="contact_us">Nous Contacter</a>
+                    <a href="#contact" class="btn btn-outline ms-2" data-i18n="contact_us">Nous Contacter</a>
                 </div>
+
                 <div class="trust-badges">
                     <div class="badge"><i class="fa-solid fa-user-doctor"></i> <span data-i18n="exp">15 Ans d'expérience</span></div>
                     <div class="badge"><i class="fa-solid fa-clock"></i> <span data-i18n="wait">Attente Réduite</span></div>
@@ -488,28 +646,28 @@
         <div class="container">
             <div class="section-title">
                 <h2 data-i18n="services_title">Nos Services Médicaux</h2>
-                <p data-i18n="services_desc">Des soins de santé complets pour vous et votre famille.</p>
+                <p data-i18n="services_desc">Des soins de santé complets pour toute la famille.</p>
             </div>
             <div class="services-grid">
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-heart-pulse"></i></div>
                     <h3 data-i18n="srv_1_title">Consultation Générale</h3>
-                    <p data-i18n="srv_1_desc">Diagnostic précis et traitement des maladies courantes pour adultes et enfants.</p>
+                    <p data-i18n="srv_1_desc">Diagnostic précis et traitement des maladies courantes.</p>
                 </div>
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-notes-medical"></i></div>
-                    <h3 data-i18n="srv_2_title">Suivi Maladies Chroniques</h3>
-                    <p data-i18n="srv_2_desc">Gestion personnalisée du diabète, de l'hypertension et autres affections.</p>
+                    <h3 data-i18n="srv_2_title">Maladies Chroniques</h3>
+                    <p data-i18n="srv_2_desc">Suivi diabète, HTA et affections longue durée.</p>
                 </div>
                 <div class="service-card">
-                    <div class="service-icon"><i class="fa-solid fa-syringe"></i></div>
-                    <h3 data-i18n="srv_3_title">Vaccination & Analyse</h3>
-                    <p data-i18n="srv_3_desc">Services de vaccination et prélèvements pour analyses rapides.</p>
+                    <div class="service-icon"><i class="fa-solid fa-baby-carriage"></i></div>
+                    <h3 data-i18n="srv_3_title">Pédiatrie de base</h3>
+                    <p data-i18n="srv_3_desc">Suivi de croissance et vaccination des enfants.</p>
                 </div>
                 <div class="service-card">
-                    <div class="service-icon"><i class="fa-solid fa-file-medical"></i></div>
-                    <h3 data-i18n="srv_4_title">Certificats Médicaux</h3>
-                    <p data-i18n="srv_4_desc">Délivrance de certificats d'aptitude, arrêts maladie et expertises.</p>
+                    <div class="service-icon"><i class="fa-solid fa-file-signature"></i></div>
+                    <h3 data-i18n="srv_4_title">Certificats</h3>
+                    <p data-i18n="srv_4_desc">Délivrance de certificats médicaux et expertises.</p>
                 </div>
             </div>
         </div>
@@ -519,7 +677,7 @@
         <div class="container">
             <div class="section-title">
                 <h2 data-i18n="booking_title">Prendre un Rendez-vous</h2>
-                <p data-i18n="booking_desc">Réservez votre consultation en ligne en moins de 2 minutes.</p>
+                <p data-i18n="booking_desc">Réservez votre créneau en ligne rapidement.</p>
             </div>
             
             <div class="booking-container">
@@ -542,7 +700,7 @@
                     <div class="form-grid">
                         <div class="form-group">
                             <label data-i18n="label_name">Nom Complet</label>
-                            <input type="text" class="form-control" placeholder="ex: Ahmed Kader">
+                            <input type="text" class="form-control" placeholder="ex: Ahmed Benali">
                         </div>
                         <div class="form-group">
                             <label data-i18n="label_phone">Numéro de Téléphone</label>
@@ -554,24 +712,24 @@
                         <label data-i18n="label_reason">Motif de consultation</label>
                         <select class="form-control">
                             <option>Consultation Générale</option>
-                            <option>Suivi / Contrôle</option>
-                            <option>Urgence mineure</option>
+                            <option>Contrôle / Suivi</option>
+                            <option>Urgence Légère</option>
                         </select>
                     </div>
 
                     <div class="form-group">
                         <label data-i18n="label_time">Disponibilités (Aujourd'hui)</label>
-                        <div class="calendar-mock">
-                            <div class="time-slot selected">09:00</div>
+                        <div class="calendar-grid">
+                            <div class="time-slot selected">08:30</div>
+                            <div class="time-slot">09:00</div>
                             <div class="time-slot">09:30</div>
-                            <div class="time-slot">10:00</div>
-                            <div class="time-slot" style="background:#f5f5f5; color:#ccc; cursor:not-allowed;">10:30</div>
+                            <div class="time-slot disabled">10:00</div>
+                            <div class="time-slot">10:30</div>
                             <div class="time-slot">11:00</div>
-                            <div class="time-slot">11:30</div>
                         </div>
                     </div>
 
-                    <button type="button" class="btn btn-primary" style="width: 100%" data-i18n="confirm_btn">Confirmer le Rendez-vous</button>
+                    <button type="button" class="btn btn-primary" style="width: 100%; margin-top: 10px;" data-i18n="confirm_btn">Confirmer le Rendez-vous</button>
                 </form>
             </div>
         </div>
@@ -582,16 +740,16 @@
             <div class="footer-content">
                 <div class="footer-col">
                     <h4>Dr. Amine Benali</h4>
-                    <p style="color: #bdc3c7; font-size: 0.9rem; margin-bottom: 15px;">
-                        Votre partenaire santé de confiance. Nous nous engageons à fournir des soins de haute qualité dans un environnement accueillant.
+                    <p style="opacity: 0.8;">
+                        Votre partenaire santé de confiance à Alger. Engagement, professionnalisme et écoute.
                     </p>
                 </div>
                 <div class="footer-col">
                     <h4 data-i18n="contact_info">Contact</h4>
                     <ul>
-                        <li><i class="fa-solid fa-location-dot"></i> 123 Rue Didouche Mourad, Alger</li>
-                        <li><i class="fa-solid fa-phone"></i> +213 21 00 00 00</li>
-                        <li><i class="fa-solid fa-envelope"></i> contact@drbenali.dz</li>
+                        <li><i class="fa-solid fa-location-dot"></i> <span class="ms-2">123 Rue Didouche Mourad, Alger</span></li>
+                        <li><i class="fa-solid fa-phone"></i> <span class="ms-2" dir="ltr">+213 21 00 00 00</span></li>
+                        <li><i class="fa-solid fa-envelope"></i> <span class="ms-2">contact@drbenali.dz</span></li>
                     </ul>
                 </div>
                 <div class="footer-col">
@@ -604,7 +762,8 @@
                 </div>
             </div>
             <div class="copyright">
-                &copy; 2024 Dr. Benali. Designed with care.
+                <span>&copy; 2024 Dr. Benali. All rights reserved.</span>
+                <span style="font-weight: 600; color: var(--primary-color);">Designed by Aymene dev</span>
             </div>
         </div>
     </footer>
@@ -612,60 +771,44 @@
     <script>
         const translations = {
             fr: {
-                home: "Accueil",
-                services: "Services",
-                about: "À Propos",
-                blog: "Blog Santé",
-                book_btn: "Prendre Rendez-vous",
+                home: "Accueil", services: "Services", about: "À Propos", blog: "Blog",
+                book_btn: '<i class="fa-regular fa-calendar-check"></i> <span class="btn-text">Rendez-vous</span>',
                 hero_title: "Votre santé est <br><span>notre priorité</span>",
-                hero_desc: "Consultation médicale complète et suivi personnalisé au cœur d'Alger. Nous combinons expertise médicale et technologies modernes pour votre bien-être.",
+                hero_desc: "Consultation médicale complète et suivi personnalisé au cœur d'Alger. Une médecine moderne et humaine.",
                 book_now: "Réserver Maintenant",
                 contact_us: "Nous Contacter",
-                exp: "15 Ans d'expérience",
-                wait: "Attente Réduite",
+                exp: "15 Ans d'expérience", wait: "Attente Réduite",
                 services_title: "Nos Services Médicaux",
-                services_desc: "Des soins de santé complets pour vous et votre famille.",
-                srv_1_title: "Consultation Générale",
-                srv_1_desc: "Diagnostic précis et traitement des maladies courantes pour adultes et enfants.",
-                srv_2_title: "Suivi Maladies Chroniques",
-                srv_2_desc: "Gestion personnalisée du diabète, de l'hypertension et autres affections.",
-                srv_3_title: "Vaccination & Analyse",
-                srv_3_desc: "Services de vaccination et prélèvements pour analyses rapides.",
-                srv_4_title: "Certificats Médicaux",
-                srv_4_desc: "Délivrance de certificats d'aptitude, arrêts maladie et expertises.",
+                services_desc: "Des soins de santé complets pour toute la famille.",
+                srv_1_title: "Consultation Générale", srv_1_desc: "Diagnostic précis et traitement des maladies courantes.",
+                srv_2_title: "Maladies Chroniques", srv_2_desc: "Suivi diabète, HTA et affections longue durée.",
+                srv_3_title: "Pédiatrie de base", srv_3_desc: "Suivi de croissance et vaccination des enfants.",
+                srv_4_title: "Certificats", srv_4_desc: "Délivrance de certificats médicaux et expertises.",
                 booking_title: "Prendre un Rendez-vous",
-                booking_desc: "Réservez votre consultation en ligne en moins de 2 minutes.",
-                step_1: "Infos", step_2: "Date & Heure", step_3: "Confirmation",
+                booking_desc: "Réservez votre créneau en ligne rapidement.",
+                step_1: "Infos", step_2: "Date", step_3: "Fin",
                 label_name: "Nom Complet", label_phone: "Numéro de Téléphone", 
-                label_reason: "Motif de consultation", label_time: "Disponibilités",
+                label_reason: "Motif de consultation", label_time: "Créneaux disponibles",
                 confirm_btn: "Confirmer le Rendez-vous",
                 contact_info: "Contact", hours: "Horaires"
             },
             ar: {
-                home: "الرئيسية",
-                services: "خدماتنا",
-                about: "من نحن",
-                blog: "المدونة الصحية",
-                book_btn: "احجز موعد",
+                home: "الرئيسية", services: "خدماتنا", about: "من نحن", blog: "المدونة",
+                book_btn: '<i class="fa-regular fa-calendar-check"></i> <span class="btn-text">حجز موعد</span>',
                 hero_title: "صحتك هي <br><span>أولويتنا القصوى</span>",
-                hero_desc: "استشارات طبية شاملة ومتابعة شخصية في قلب الجزائر العاصمة. نجمع بين الخبرة الطبية والتقنيات الحديثة لراحتكم.",
+                hero_desc: "استشارات طبية شاملة ومتابعة شخصية في قلب الجزائر العاصمة. طب حديث وإنساني.",
                 book_now: "احجز الآن",
                 contact_us: "اتصل بنا",
-                exp: "15 عاماً من الخبرة",
-                wait: "بدون انتظار طويل",
+                exp: "15 عاماً من الخبرة", wait: "بدون انتظار طويل",
                 services_title: "خدماتنا الطبية",
                 services_desc: "رعاية صحية متكاملة لك ولعائلتك.",
-                srv_1_title: "طب عام",
-                srv_1_desc: "تشخيص دقيق وعلاج الأمراض الشائعة للكبار والأطفال.",
-                srv_2_title: "متابعة الأمراض المزمنة",
-                srv_2_desc: "إدارة مخصصة لمرضى السكري، ارتفاع ضغط الدم وغيرها.",
-                srv_3_title: "تلقيح وتحاليل",
-                srv_3_desc: "خدمات التطعيم وسحب العينات للتحاليل السريعة.",
-                srv_4_title: "شهادات طبية",
-                srv_4_desc: "إصدار شهادات الأهلية، العطل المرضية والخبرات الطبية.",
+                srv_1_title: "طب عام", srv_1_desc: "تشخيص دقيق وعلاج الأمراض الشائعة.",
+                srv_2_title: "الأمراض المزمنة", srv_2_desc: "متابعة السكري، ضغط الدم والأمراض الطويلة.",
+                srv_3_title: "طب الأطفال", srv_3_desc: "متابعة النمو وتلقيح الأطفال.",
+                srv_4_title: "شهادات طبية", srv_4_desc: "إصدار الشهادات الطبية والخبرات.",
                 booking_title: "حجز موعد",
-                booking_desc: "احجز استشارتك عبر الإنترنت في أقل من دقيقتين.",
-                step_1: "البيانات", step_2: "الوقت والتاريخ", step_3: "التأكيد",
+                booking_desc: "احجز وقتك عبر الإنترنت بسرعة وسهولة.",
+                step_1: "البيانات", step_2: "الوقت", step_3: "تأكيد",
                 label_name: "الاسم الكامل", label_phone: "رقم الهاتف", 
                 label_reason: "سبب الزيارة", label_time: "المواعيد المتاحة",
                 confirm_btn: "تأكيد الموعد",
@@ -680,14 +823,10 @@
             const newDir = newLang === 'ar' ? 'rtl' : 'ltr';
             const btnText = newLang === 'ar' ? 'FR' : 'AR';
 
-            // 1. Change HTML attributes
             html.setAttribute('lang', newLang);
             html.setAttribute('dir', newDir);
-
-            // 2. Update Switcher Text
             document.getElementById('lang-text').textContent = btnText;
 
-            // 3. Update Content
             document.querySelectorAll('[data-i18n]').forEach(element => {
                 const key = element.getAttribute('data-i18n');
                 if (translations[newLang][key]) {
@@ -695,21 +834,21 @@
                 }
             });
 
-            // 4. Fix Margin for RTL in inline styles if needed
-            const btns = document.querySelector('.hero .btn-outline');
+            // Adjust spacing for buttons in Hero section specifically for RTL
+            const heroBtnOutline = document.querySelector('.hero .btn-outline');
             if(newLang === 'ar') {
-                btns.style.marginLeft = '0';
-                btns.style.marginRight = '10px';
+                heroBtnOutline.classList.remove('ms-2');
+                heroBtnOutline.classList.add('me-2'); // Margin End
             } else {
-                btns.style.marginLeft = '10px';
-                btns.style.marginRight = '0';
+                heroBtnOutline.classList.remove('me-2');
+                heroBtnOutline.classList.add('ms-2'); // Margin Start
             }
         }
         
-        // Interactive Time Slots
+        // Calendar Selection Logic
         document.querySelectorAll('.time-slot').forEach(slot => {
             slot.addEventListener('click', function() {
-                if(!this.style.cursor.includes('not-allowed')) {
+                if(!this.classList.contains('disabled')) {
                     document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
                     this.classList.add('selected');
                 }
